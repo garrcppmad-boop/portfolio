@@ -1,0 +1,584 @@
+/* ===== 色の設定 ===== */
+/* :root はページ全体のこと。ここで「色のあだ名」を決めておく */
+/* 使うときは var(--main) のように書く */
+:root {
+  --bg: #F8FAFB;        /* ページの背景（ほぼ白） */
+  --sub: #EAF1F3;       /* セクションの背景（うすい水色） */
+  --text: #1E2A33;      /* 文字（こい紺色） */
+  --muted: #5C6B75;     /* 説明の文字（灰色がかった紺） */
+  --main: #2A7F86;      /* メインの色（青緑） */
+  --main-dark: #1D5F65; /* ボタンの影（こい青緑） */
+  --accent: #F2B84B;    /* アクセント（黄色） */
+  --line: #D6E2E6;      /* 線（うすい水色） */
+}
+
+/* ===== 基本の設定 ===== */
+html {                       /* ページのいちばん外がわの箱 */
+  scroll-behavior: smooth;   /* 【動き：メニューからの移動】メニューを押したとき、なめらかにスクロールして移動する */
+  scroll-padding-top: 72px;  /* 【動き：ヘッダーの固定】移動したとき、上に72px（ヘッダーの高さ）のすき間をあけて止まる */
+}
+
+* {                       /* * は「すべての部品」という意味 */
+  box-sizing: border-box;  /* 幅に内側の余白(padding)もふくめる */
+}
+
+body {                                     /* ページ全体の設定 */
+  margin: 0;                               /* ブラウザが最初から付けている外側の余白を消す */
+  background: var(--bg);                   /* 背景をほぼ白にする */
+  color: var(--text);                      /* 文字をこい紺色にする */
+  font-family: "Noto Sans JP", sans-serif; /* 文字の形を Noto Sans JP にする */
+  font-size: 16px;                         /* 文字の大きさを16pxにする */
+  line-height: 1.8;                        /* 行の高さを文字の1.8倍にする（読みやすくなる） */
+}
+
+a {                        /* リンクの設定 */
+  color: inherit;          /* リンクを青にせず、まわりの文字と同じ色にする */
+  text-decoration: none;   /* リンクの下線を消す */
+}
+
+ul {                       /* 箇条書きリストの設定 */
+  list-style: none;        /* 頭につく「・」を消す */
+  margin: 0;               /* 外側の余白を消す */
+  padding: 0;              /* 内側の余白（左のへこみ）を消す */
+}
+
+/* ===== 1. ヘッダー ===== */
+.header {                               /* ヘッダー全体 */
+  background: var(--bg);                /* 背景をほぼ白にする（下の文字がすけないように） */
+  border-bottom: 1px solid var(--line); /* 下に、うすい水色の線を引く */
+  position: sticky;                     /* 【動き：ヘッダーの固定】スクロールしても、画面の上にくっついて残る */
+  top: 0;                               /* くっつく位置を「画面の一番上から0px」にする */
+  z-index: 100;                         /* ほかの部品より上に重ねて、ヘッダーがかくれないようにする */
+  transition: box-shadow 0.3s;          /* 影が付いたり消えたりするとき、0.3秒かけてゆっくり変わる */
+}
+
+.header.is-scrolled {                         /* ヘッダーに is-scrolled が付いたとき（JavaScriptで付け外しする） */
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08); /* 下にうすい影を付けて、ページの上に浮いているように見せる */
+}
+
+.header-inner {                    /* ヘッダーの中身の箱 */
+  max-width: 1100px;               /* 横幅は最大1100pxまで */
+  height: 72px;                    /* 高さを72pxにする */
+  margin: 0 auto;                  /* 箱を画面の真ん中に置く */
+  padding: 0 20px;                 /* 内側の左右に20pxの余白 */
+  display: flex;                   /* 中身（名前・メニュー）を横に並べる */
+  align-items: center;             /* 縦の真ん中にそろえる */
+  justify-content: space-between;  /* 名前を左はし、メニューを右はしに置く */
+}
+
+.logo {                  /* 名前と一言をまとめた部分 */
+  display: flex;         /* 名前と一言を横に並べる */
+  align-items: baseline; /* 文字の下のラインをそろえる（大きさがちがう文字でも、きれいに並ぶ） */
+  gap: 12px;             /* 名前と一言の間を12pxあける */
+}
+
+.logo-name {          /* 名前 */
+  font-size: 22px;    /* 文字を大きくする */
+  font-weight: 700;   /* 文字を太くする */
+  color: var(--main); /* 青緑にする */
+}
+
+.logo-catch {          /* 「LP コーディング」の一言 */
+  font-size: 13px;     /* 文字を小さくする */
+  color: var(--muted); /* 灰色がかった紺にして、名前より目立たなくする */
+}
+
+.nav-list {          /* メニューのリスト */
+  display: flex;     /* 項目を横に並べる */
+  gap: 32px;         /* 項目どうしの間を32pxあける */
+  font-size: 15px;   /* 文字を少し小さくする */
+  font-weight: 700;  /* 文字を太くする */
+}
+
+.nav-list a {                 /* メニューの中のリンク */
+  transition: color 0.2s;     /* 【動き：ボタン】色が変わるとき、0.2秒かけてなめらかに変わる */
+}
+
+.nav-list a:hover {   /* 【動き：ボタン】マウスを乗せたとき */
+  color: var(--main); /* 文字を青緑にする */
+}
+
+.hamburger {             /* 三本線のボタン */
+  display: none;         /* PCでは表示しない（スマホのときだけ、下の @media の中で表示する） */
+}
+
+/* ===== セクション共通の設定（手順2からあとのセクションで使い回す） ===== */
+.section {           /* どのセクションにも付ける共通の形 */
+  padding: 100px 0;  /* 上下に100pxの余白を入れて、セクション同士の間をあける */
+}
+
+.section-sub {               /* 背景に色を付けたいセクション用 */
+  background: var(--sub);    /* 背景をうすい水色にする（となりのセクションと区別できる） */
+}
+
+.inner {             /* 中身をまとめる箱 */
+  max-width: 1000px; /* 横幅は最大1000pxまで（文章が横に長くなりすぎない） */
+  margin: 0 auto;    /* 箱を画面の真ん中に置く */
+  padding: 0 20px;   /* 内側の左右に20pxの余白 */
+}
+
+.section-en {                              /* 見出しの上の小さな英語 */
+  margin: 0;                               /* 最初から付いている余白を消す */
+  color: var(--main);                      /* 青緑にする */
+  font-family: "Montserrat", sans-serif;   /* 英語用の文字にする */
+  font-size: 14px;                         /* 文字を小さくする */
+  letter-spacing: 0.2em;                   /* 文字と文字の間を少し広げる */
+  text-align: center;                      /* 真ん中にそろえる */
+}
+
+.section-title {         /* セクションの見出し */
+  margin: 4px 0 56px;    /* 上に4px、下に56pxの余白（下の中身との間をあける） */
+  font-size: 30px;       /* 文字を大きくする */
+  text-align: center;    /* 真ん中にそろえる */
+}
+
+/* 【動き：ふわっと表示】ここから */
+.fadein {                                     /* ふわっと表示したい部品の、最初の状態 */
+  opacity: 0;                                 /* 最初は透明にする */
+  transform: translateY(20px);                /* 最初は20px下にずらしておく */
+  transition: opacity 0.6s, transform 0.6s;   /* 0.6秒かけてゆっくり変わる */
+}
+
+.fadein.is-show {           /* fadein に、JavaScriptで is-show が足されたとき */
+  opacity: 1;               /* はっきり見えるようにする */
+  transform: translateY(0); /* 位置を元にもどす（下からふわっと上がってくるように見える） */
+}
+/* 【動き：ふわっと表示】ここまで */
+
+/* ===== 2. 自己紹介（ABOUT） ===== */
+.about-body {            /* 写真と文章を入れる箱 */
+  display: flex;         /* 写真と文章を横に並べる */
+  align-items: center;   /* 縦の真ん中にそろえる */
+  gap: 56px;             /* 写真と文章の間を56pxあける */
+}
+
+.about-image {      /* 左がわの写真の場所 */
+  flex-shrink: 0;   /* 画面がせまくなっても、写真をちぢめない */
+}
+
+.about-dummy {                          /* 写真の仮の枠 */
+  width: 240px;                         /* 横幅を240pxにする */
+  height: 240px;                        /* 高さを240pxにする（正方形） */
+  border-radius: 50%;                   /* 角を50%丸めて、まん丸にする */
+  background: var(--sub);               /* 背景をうすい水色にする */
+  border: 2px dashed var(--line);       /* 点線のふちを付けて「仮」だと分かるようにする */
+  display: flex;                        /* 中の文字を真ん中に置くために使う */
+  align-items: center;                  /* 文字を縦の真ん中に置く */
+  justify-content: center;              /* 文字を横の真ん中に置く */
+  color: var(--muted);                  /* 文字を灰色がかった紺にする */
+}
+
+.about-text p {     /* 文章のまとまりの中の、文章1つ1つ */
+  margin: 0 0 16px; /* 下に16pxの余白を入れて、文章どうしの間をあける */
+}
+
+.about-lead {                         /* 誰のどんな悩みを解決するかの1行 */
+  font-size: 20px;                    /* 文字を大きくする（いちばん伝えたいことなので） */
+  font-weight: 700;                   /* 文字を太くする */
+  line-height: 1.6;                   /* 大きい文字なので、行の間を少しつめる */
+  padding-left: 16px;                 /* 左の線と文字の間をあける */
+  border-left: 4px solid var(--main); /* 左に青緑の線を引いて目立たせる */
+}
+
+.about-name {        /* 名前 */
+  font-size: 18px;   /* 文字を少し大きくする */
+  font-weight: 700;  /* 文字を太くする */
+}
+
+.about-name span {     /* 名前の後ろの肩書き */
+  font-size: 14px;     /* 文字を小さくする */
+  font-weight: 400;    /* 太字をやめる */
+  color: var(--muted); /* 灰色がかった紺にする */
+}
+
+/* ===== 3. できること（SKILL） ===== */
+.skill-list {                            /* できることを4つ入れるリスト */
+  display: grid;                         /* grid は、マス目のように並べる方法 */
+  grid-template-columns: repeat(2, 1fr); /* 同じ幅の列を2つ作る（2列×2行になる） */
+  gap: 24px;                             /* カードどうしの間を24pxあける */
+}
+
+.skill-card {                              /* できること1つ分のカード */
+  background: #fff;                        /* 背景を白にする（水色の背景から浮いて見える） */
+  border-radius: 12px;                     /* 角を丸くする */
+  padding: 28px;                           /* 内側に28pxの余白 */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04); /* うすい影を付ける */
+}
+
+.skill-num {                               /* 番号（01・02…） */
+  margin: 0;                               /* 最初から付いている余白を消す */
+  font-family: "Montserrat", sans-serif;   /* 英語用の文字にする */
+  font-size: 24px;                         /* 文字を大きくする */
+  color: var(--accent);                    /* 黄色にする */
+}
+
+.skill-title {       /* 作業の名前 */
+  margin: 4px 0 8px; /* 上に4px、下に8pxの余白 */
+  font-size: 19px;   /* 文字を少し大きくする */
+}
+
+.skill-text {          /* 作業の説明 */
+  margin: 0;           /* 最初から付いている余白を消す */
+  color: var(--muted); /* 灰色がかった紺にする */
+  font-size: 15px;     /* 文字を少し小さくする */
+}
+
+.skill-cannot {                       /* できないことの枠 */
+  margin-top: 40px;                   /* 上のカードとの間を40pxあける */
+  padding: 24px 28px;                 /* 内側の余白 */
+  border: 2px dashed var(--muted);    /* 点線のふちを付けて、カードとちがうものだと分かるようにする */
+  border-radius: 12px;                /* 角を丸くする */
+}
+
+.skill-cannot-title {  /* 枠の見出し */
+  margin: 0 0 8px;     /* 下に8pxの余白 */
+  font-size: 17px;     /* 文字の大きさ */
+}
+
+.skill-cannot-list li::before {  /* リストの1つ1つの前に */
+  content: "×";                  /* 「×」を付ける */
+  margin-right: 8px;             /* ×と文字の間を8pxあける */
+  color: var(--muted);           /* ×を灰色がかった紺にする */
+  font-weight: 700;              /* ×を太くする */
+}
+
+/* ===== ボタン（手順4からあとで使い回す） ===== */
+.btn {                                  /* ボタンの設定 */
+  display: inline-block;                /* リンクに余白を入れられるようにして、ボタンの形にする */
+  padding: 10px 28px;                   /* 内側の余白を上下10px・左右28pxにする */
+  background: var(--main);              /* ボタンの色を青緑にする */
+  color: #fff;                          /* 文字を白にする */
+  font-weight: 700;                     /* 文字を太くする */
+  border-radius: 999px;                 /* 両はしが丸いボタンにする */
+  box-shadow: 0 4px 0 var(--main-dark); /* 真下に濃い青緑の影を付けて、立体的に見せる */
+  transition: transform 0.2s, box-shadow 0.2s; /* 【動き：ボタン】0.2秒かけてなめらかに変わる */
+}
+
+.btn:hover {                             /* 【動き：ボタン】マウスをボタンに乗せたとき */
+  transform: translateY(2px);            /* ボタンを2px下に動かす（押しこまれたように見える） */
+  box-shadow: 0 2px 0 var(--main-dark);  /* 影を小さくする */
+}
+
+.btn-disabled,          /* 押せないボタン（まだリンクがないとき）用の追加の設定 */
+.btn-disabled:hover {   /* マウスを乗せても */
+  background: var(--line);   /* 色をうすい水色にして、押せないことが分かるようにする */
+  color: var(--muted);       /* 文字を灰色がかった紺にする */
+  box-shadow: none;          /* 影を消す */
+  transform: none;           /* 動かさない */
+}
+
+/* ===== 4. 作品（WORKS） ===== */
+.works-list {              /* 作品を入れるリスト */
+  display: flex;           /* 中の作品を並べる */
+  flex-direction: column;  /* 作品を縦に並べる */
+  gap: 64px;               /* 作品どうしの間を64pxあける */
+}
+
+.works-item {            /* 作品1つ分 */
+  display: flex;         /* 画像と説明を横に並べる */
+  align-items: flex-start; /* 上の線にそろえる */
+  gap: 40px;             /* 画像と説明の間を40pxあける */
+}
+
+.works-image {                   /* 左がわの画像の場所 */
+  width: 45%;                    /* 横幅を全体の45%にする */
+  flex-shrink: 0;                /* ちぢめない */
+  border-radius: 12px;           /* 角を丸くする */
+  overflow: hidden;              /* 枠からはみ出した部分をかくす（画像を大きくしたとき、角の丸からはみ出さない） */
+  border: 1px solid var(--line); /* うすい線で囲む */
+}
+
+.works-image img,     /* 画像 */
+.works-dummy {        /* 画像の仮の枠 */
+  display: block;     /* 画像の下にできる、すき間を消す */
+  width: 100%;        /* 横幅を箱いっぱいにする */
+  aspect-ratio: 16 / 10; /* 横と縦の割合を16:10にそろえる */
+  object-fit: cover;  /* 画像を割合に合わせて切りぬく（つぶれないようにする） */
+  object-position: top; /* 切りぬくとき、画像の上の部分を残す */
+  transition: transform 0.4s; /* 【動き：作品の画像】0.4秒かけてなめらかに変わる */
+}
+
+.works-item:hover .works-image img,  /* 【動き：作品の画像】作品にマウスを乗せたとき、画像を */
+.works-item:hover .works-dummy {
+  transform: scale(1.05);            /* 1.05倍に大きくする（枠からはみ出た所はかくれる） */
+}
+
+.works-dummy {                 /* 画像の仮の枠だけの設定 */
+  background: var(--sub);      /* 背景をうすい水色にする */
+  display: flex;               /* 中の文字を真ん中に置くために使う */
+  align-items: center;         /* 文字を縦の真ん中に置く */
+  justify-content: center;     /* 文字を横の真ん中に置く */
+  color: var(--muted);         /* 文字を灰色がかった紺にする */
+}
+
+.works-body {    /* 右がわの説明のまとまり */
+  flex: 1;       /* のこりの横幅をぜんぶ使う */
+}
+
+.works-tag {                      /* 作品の種類のラベル */
+  display: inline-block;          /* 文字の幅だけの箱にする */
+  margin: 0;                      /* 最初から付いている余白を消す */
+  padding: 2px 12px;              /* 内側の余白 */
+  background: var(--sub);         /* 背景をうすい水色にする */
+  color: var(--main);             /* 文字を青緑にする */
+  font-size: 13px;                /* 文字を小さくする */
+  font-weight: 700;               /* 文字を太くする */
+  border-radius: 999px;           /* 両はしを丸くする */
+}
+
+.works-title {         /* 作品のタイトル */
+  margin: 8px 0 16px;  /* 上に8px、下に16pxの余白 */
+  font-size: 21px;     /* 文字を大きくする */
+  line-height: 1.5;    /* 行の間を少しつめる */
+}
+
+.works-info {                             /* 項目名と中身のリスト */
+  display: grid;                          /* マス目のように並べる */
+  grid-template-columns: 6em 1fr;         /* 左の列（項目名）は文字6つ分、右の列（中身）はのこり全部 */
+  gap: 8px 12px;                          /* 縦の間を8px、横の間を12pxあける */
+  margin: 0 0 24px;                       /* 下に24pxの余白（ボタンとの間をあける） */
+  font-size: 15px;                        /* 文字を少し小さくする */
+}
+
+.works-info dt {       /* 項目名 */
+  font-weight: 700;    /* 文字を太くする */
+  color: var(--main);  /* 青緑にする */
+}
+
+.works-info dd {       /* 中身 */
+  margin: 0;           /* 最初から付いている左の余白を消す */
+}
+
+.works-link {                   /* リポジトリのリンク */
+  color: var(--main);           /* 青緑にする */
+  text-decoration: underline;   /* 下線を付けて、押せることが分かるようにする */
+  word-break: break-all;        /* URL が長いとき、どこでも折り返せるようにする（はみ出し防止） */
+}
+
+.works-points li::before {   /* 「・」付きのリストの1つ1つの前に */
+  content: "・";             /* 「・」を付ける */
+}
+
+.works-points li {           /* リストの1つ1つ */
+  padding-left: 1em;         /* 左に文字1つ分の余白を入れる */
+  text-indent: -1em;         /* 1行目だけ左に1文字分もどす（2行目以降が「・」の後ろにそろう） */
+}
+
+.works-note {          /* 補足の文 */
+  margin: 12px 0 0;    /* 上に12pxの余白 */
+  font-size: 13px;     /* 文字を小さくする */
+  color: var(--muted); /* 灰色がかった紺にする */
+}
+
+/* ===== 5. 連絡先（CONTACT） ===== */
+.contact-text {        /* 説明文 */
+  margin: 0 0 32px;    /* 下に32pxの余白（ボタンとの間をあける） */
+  text-align: center;  /* 真ん中にそろえる */
+}
+
+.contact-list {             /* 連絡先のボタンを入れるリスト */
+  display: flex;            /* ボタンを横に並べる */
+  justify-content: center;  /* 真ん中にそろえる */
+  gap: 20px;                /* ボタンどうしの間を20pxあける */
+}
+
+.contact-list .btn {   /* 連絡先のボタンだけ */
+  min-width: 240px;    /* 最低でも横幅240pxにして、2つのボタンの大きさをそろえる */
+  padding: 14px 28px;  /* 少し大きいボタンにする（押しやすくする） */
+  text-align: center;  /* 文字を真ん中にそろえる */
+}
+
+.contact-mail {        /* メールアドレス（載せる場合） */
+  margin: 24px 0 0;    /* 上に24pxの余白 */
+  text-align: center;  /* 真ん中にそろえる */
+}
+
+.contact-mail a {               /* メールアドレスのリンク */
+  color: var(--main);           /* 青緑にする */
+  text-decoration: underline;   /* 下線を付けて、押せることが分かるようにする */
+}
+
+/* ===== 6. フッター ===== */
+.footer {                  /* フッターの全体 */
+  padding: 40px 20px;      /* 上下に40px、左右に20pxの余白 */
+  background: var(--text); /* 背景をこい紺色にする（ページの終わりだと分かる） */
+  color: #fff;             /* 文字を白にする */
+  text-align: center;      /* 真ん中にそろえる */
+}
+
+.footer-name {       /* 名前 */
+  margin: 0 0 4px;   /* 下に4pxの余白 */
+  font-size: 18px;   /* 文字を少し大きくする */
+  font-weight: 700;  /* 文字を太くする */
+}
+
+.footer-copy {           /* 著作権の表示 */
+  margin: 0;             /* 最初から付いている余白を消す */
+  font-size: 13px;       /* 文字を小さくする */
+  opacity: 0.7;          /* 少しうすくして、名前より目立たなくする */
+}
+
+
+/* ==================================================
+   ここから下は、スマホ用の設定
+   ================================================== */
+@media (max-width: 767px) { /* 画面の幅が767px以下のとき（スマホのとき）だけ、この { } の中の設定を使う */
+  html {                       /* ページのいちばん外がわの箱 */
+    scroll-padding-top: 60px;  /* スマホのヘッダーの高さ（60px）に合わせる */
+  }
+
+  body {               /* ページ全体の設定 */
+    font-size: 15px;   /* 文字を少し小さくする（PCは16px） */
+  }
+
+  /* ----- 1. ヘッダー（スマホ） ----- */
+  .header-inner {      /* ヘッダーの中身の箱 */
+    height: 60px;      /* 高さを60pxにする（PCは72px） */
+    padding: 0 16px;   /* 内側の左右の余白を16pxにする（PCは20px） */
+  }
+
+  .logo-name {         /* 名前 */
+    font-size: 18px;   /* 文字を小さくする（PCは22px） */
+  }
+
+  .logo-catch {        /* 一言 */
+    font-size: 12px;   /* 文字を小さくする（PCは13px） */
+  }
+
+  /* 【動き：スマホのメニュー】ここから */
+  .nav {                                        /* メニュー（スマホでは、ヘッダーの下に開く） */
+    position: absolute;                         /* 自由な位置に置く。基準はヘッダー */
+    top: 100%;                                  /* ヘッダーのすぐ下に置く */
+    left: 0;                                    /* 左はしをヘッダーに合わせる */
+    right: 0;                                   /* 右はしをヘッダーに合わせる（横幅いっぱいになる） */
+    background: var(--bg);                      /* 背景を付けて、下のページがすけないようにする */
+    border-bottom: 1px solid var(--line);       /* 下に線を引く */
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.08); /* 下にうすい影を付ける */
+    opacity: 0;                                 /* 最初は透明にする */
+    visibility: hidden;                         /* 最初は見えないようにする（透明なだけだとリンクを押せてしまう） */
+    transition: opacity 0.3s, visibility 0.3s;  /* 0.3秒かけてふわっと開け閉めする */
+  }
+
+  .header.is-open .nav {  /* ヘッダーに is-open が付いたときのメニュー */
+    opacity: 1;           /* はっきり見えるようにする */
+    visibility: visible;  /* 見えるようにする（リンクも押せるようになる） */
+  }
+
+  .nav-list {               /* メニューのリスト */
+    flex-direction: column; /* 項目を縦に並べる（PCは横並び） */
+    gap: 0;                 /* すき間をなくし、かわりに線で区切る */
+  }
+
+  .nav-list a {                          /* メニューの中のリンク1つ1つ */
+    display: block;                      /* 行のどこを押しても反応するようにする */
+    padding: 14px 16px;                  /* 指で押しやすい大きさにする */
+    border-top: 1px solid var(--line);   /* 上に線を引いて、項目を区切る */
+  }
+
+  .hamburger {                      /* 三本線のボタン */
+    display: flex;                  /* 表示する（PCでは none で消していた） */
+    flex-direction: column;         /* 中の線を縦に並べる */
+    justify-content: space-between; /* 線を上・真ん中・下に均等に置く */
+    width: 28px;                    /* 横幅を28pxにする */
+    height: 20px;                   /* 高さを20pxにする */
+    padding: 0;                     /* 最初から付いている内側の余白を消す */
+    background: none;               /* 最初から付いている灰色の背景を消す */
+    border: none;                   /* 最初から付いているふちを消す */
+    cursor: pointer;                /* マウスを乗せると指のマークになる */
+  }
+
+  .hamburger span {            /* 三本線の1本1本 */
+    display: block;            /* 横幅や高さを決められるようにする */
+    height: 3px;               /* 線の太さを3pxにする */
+    background: var(--text);   /* 線の色をこい紺色にする */
+    border-radius: 3px;        /* 線のはしを丸くする */
+  }
+  /* 【動き：スマホのメニュー】ここまで */
+
+  /* ----- セクション共通（スマホ） ----- */
+  .section {          /* どのセクションにも付ける共通の形 */
+    padding: 64px 0;  /* 上下の余白を小さくする（PCは100px） */
+  }
+
+  .inner {            /* 中身をまとめる箱 */
+    padding: 0 16px;  /* 左右の余白を16pxにする（PCは20px） */
+  }
+
+  .section-title {      /* セクションの見出し */
+    margin-bottom: 36px; /* 下の余白を小さくする（PCは56px） */
+    font-size: 24px;    /* 文字を小さくする（PCは30px） */
+  }
+
+  /* ----- 2. 自己紹介（スマホ） ----- */
+  .about-body {             /* 写真と文章を入れる箱 */
+    flex-direction: column; /* 写真を上、文章を下に、縦に並べる（PCは横並び） */
+    gap: 28px;              /* 写真と文章の間を28pxにする（PCは56px） */
+  }
+
+  .about-dummy {     /* 写真の仮の枠 */
+    width: 180px;    /* 小さくする（PCは240px） */
+    height: 180px;   /* 小さくする（PCは240px） */
+  }
+
+  .about-lead {        /* 誰のどんな悩みを解決するかの1行 */
+    font-size: 17px;   /* 文字を小さくする（PCは20px） */
+  }
+
+  /* ----- 3. できること（スマホ） ----- */
+  .skill-list {                  /* できることを4つ入れるリスト */
+    grid-template-columns: 1fr;  /* 列を1つにして、縦に並べる（PCは2列） */
+    gap: 16px;                   /* カードどうしの間を16pxにする（PCは24px） */
+  }
+
+  .skill-card {       /* できること1つ分のカード */
+    padding: 22px;    /* 内側の余白を小さくする（PCは28px） */
+  }
+
+  .skill-cannot {        /* できないことの枠 */
+    margin-top: 28px;    /* 上の余白を小さくする（PCは40px） */
+    padding: 20px;       /* 内側の余白を小さくする */
+  }
+
+  /* ----- 4. 作品（スマホ） ----- */
+  .works-list {    /* 作品を入れるリスト */
+    gap: 48px;     /* 作品どうしの間を48pxにする（PCは64px） */
+  }
+
+  .works-item {             /* 作品1つ分 */
+    flex-direction: column; /* 画像を上、説明を下に、縦に並べる（PCは横並び） */
+    gap: 20px;              /* 画像と説明の間を20pxにする（PCは40px） */
+  }
+
+  .works-image {   /* 画像の場所 */
+    width: 100%;   /* 横幅いっぱいにする（PCは45%） */
+  }
+
+  .works-title {       /* 作品のタイトル */
+    font-size: 18px;   /* 文字を小さくする（PCは21px） */
+  }
+
+  .works-info {                      /* 項目名と中身のリスト */
+    grid-template-columns: 1fr;      /* 1列にして、項目名の下に中身を置く（PCは2列） */
+    gap: 0;                          /* すき間をなくす */
+    font-size: 14px;                 /* 文字を小さくする */
+  }
+
+  .works-info dd {         /* 中身 */
+    margin-bottom: 10px;   /* 下に10pxの余白を入れて、次の項目名との間をあける */
+  }
+
+  /* ----- 5. 連絡先（スマホ） ----- */
+  .contact-text {      /* 説明文 */
+    text-align: left;  /* 左にそろえる（せまい画面で真ん中だと読みにくい） */
+  }
+
+  .contact-text br {   /* 説明文の中の改行 */
+    display: none;     /* 消す（せまい画面では、自然に折り返したほうが読みやすい） */
+  }
+
+  .contact-list {             /* 連絡先のボタンを入れるリスト */
+    flex-direction: column;   /* ボタンを縦に並べる（PCは横並び） */
+    align-items: center;      /* 真ん中にそろえる */
+    gap: 16px;                /* ボタンどうしの間を16pxにする */
+  }
+}

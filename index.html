@@ -1,0 +1,185 @@
+<!DOCTYPE html><!-- 「これはHTMLのファイルです」という宣言。必ず1行目に書く -->
+<html lang="ja"><!-- ページ全体の始まり。lang="ja" は「日本語のページです」という意味 -->
+<head><!-- ここから下は、画面には出ない「設定」を書く場所 -->
+  <meta charset="UTF-8"><!-- 文字の種類の指定。これがないと日本語が文字化けすることがある -->
+  <meta name="viewport" content="width=device-width, initial-scale=1"><!-- スマホで見たとき、画面の幅に合わせて表示させる -->
+  <title>マイページ</title><!-- ブラウザのタブに出る名前 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"><!-- Googleフォントのサーバーに先につないでおく（読み込みが速くなる） -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><!-- フォントの本体があるサーバーにも先につないでおく -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Montserrat:wght@700&display=swap" rel="stylesheet"><!-- 日本語用の「Noto Sans JP」と、英語の見出し用の「Montserrat」を読み込む -->
+  <link rel="stylesheet" href="css/style.css"><!-- 見た目を決めるCSSファイルを読み込む -->
+</head><!-- 設定の場所はここで終わり -->
+<body><!-- ここから下が、画面に表示される中身 -->
+
+  <!-- ===== 1. ヘッダー ===== -->
+  <header class="header"><!-- ページの一番上の部分（ヘッダー）の始まり -->
+    <div class="header-inner"><!-- 中身をまとめる箱。横幅をそろえたり、横に並べたりするために使う -->
+      <a href="#" class="logo"><!-- 名前の部分。押すとページの一番上へ戻る -->
+        <span class="logo-name">鈴木海帆</span><!-- 自分の名前 -->
+        <span class="logo-catch">LP コーディング</span><!-- 何をする人かが分かる一言 -->
+      </a><!-- 名前の部分はここで終わり -->
+      <nav class="nav"><!-- 「ここはメニューです」という意味の箱。【動き：スマホのメニュー】 -->
+        <ul class="nav-list"><!-- メニューの入れ物 -->
+          <li><a href="#skill">できること</a></li><!-- 押すと「できること」の場所へ移動 -->
+          <li><a href="#works">作品</a></li><!-- 押すと「作品」の場所へ移動 -->
+          <li><a href="#contact">連絡先</a></li><!-- 押すと「連絡先」の場所へ移動 -->
+        </ul><!-- リストはここで終わり -->
+      </nav><!-- メニューの箱はここで終わり -->
+      <button class="hamburger" aria-label="メニューを開く" aria-expanded="false"><!-- 三本線のボタン。スマホのときだけ表示する。aria-expanded="false" は「今メニューは閉じています」という印 -->
+        <span></span><!-- 1本目の線 -->
+        <span></span><!-- 2本目の線 -->
+        <span></span><!-- 3本目の線 -->
+      </button><!-- 三本線のボタンはここで終わり -->
+    </div><!-- 中身の箱はここで終わり -->
+  </header><!-- ヘッダーはここで終わり -->
+
+  <!-- ===== 2. 自己紹介（ABOUT） ===== -->
+  <section id="about" class="section"><!-- id="about" はこの場所の名前。class="section" はセクション共通の形 -->
+    <div class="inner fadein"><!-- 中身をまとめる箱。【動き：ふわっと表示】fadein は「画面に入ったらふわっと表示する」印 -->
+      <p class="section-en">ABOUT</p><!-- 見出しの上の小さな英語 -->
+      <h2 class="section-title">自己紹介</h2><!-- セクションの見出し -->
+      <div class="about-body"><!-- 写真と文章を横に並べる箱 -->
+        <div class="about-image"><!-- 左がわ：写真の場所 -->
+          <div class="about-dummy">写真（仮）</div><!-- 【書きかえる】写真ができたら <img src="images/profile.jpg" alt="鈴木海帆の写真"> に差し替える -->
+        </div><!-- 写真の場所はここで終わり -->
+        <div class="about-text"><!-- 右がわ：文章のまとまり -->
+          <p class="about-lead">お店や教室の「伝わる LP がほしい」を、<br>ていねいなコーディングでお手伝いします。</p><!-- 誰の、どんな悩みを解決する人か -->
+          <p class="about-name">鈴木海帆<span>（LP コーダー／理工学部の大学生）</span></p><!-- 名前。span の中は肩書き -->
+          <p>理工学部に通う大学生です。授業で身に付けた、順を追って確かめながら進める力を活かし、デザインと見比べて細かい所までそろえます。</p><!-- 今の経験（大学・学部） -->
+          <p>ご要望はていねいに伺い、専門用語を使わずにご説明します。連絡にはできるだけ早くお返事します。</p><!-- 人柄が分かる一言 -->
+        </div><!-- 文章のまとまりはここで終わり -->
+      </div><!-- 写真と文章の箱はここで終わり -->
+    </div><!-- 中身の箱はここで終わり -->
+  </section><!-- 自己紹介はここで終わり -->
+
+  <!-- ===== 3. できること（SKILL） ===== -->
+  <section id="skill" class="section section-sub"><!-- id="skill" はこの場所の名前。メニューの「できること」を押すとここへ移動する -->
+    <div class="inner fadein"><!-- 中身をまとめる箱。【動き：ふわっと表示】 -->
+      <p class="section-en">SKILL</p><!-- 見出しの上の小さな英語 -->
+      <h2 class="section-title">できること</h2><!-- セクションの見出し -->
+      <ul class="skill-list"><!-- できることを4つ入れるリスト -->
+        <li class="skill-card"><!-- 1つ目 -->
+          <p class="skill-num">01</p><!-- 番号 -->
+          <h3 class="skill-title">LP のコーディング</h3><!-- 作業の名前。<h3>は h2 の次の大きさの見出し -->
+          <p class="skill-text">いただいたデザイン（Figma・XD・画像など）を見ながら、HTML と CSS で1ページのサイトに仕上げます。</p><!-- 説明 -->
+        </li><!-- 1つ目はここで終わり -->
+        <li class="skill-card"><!-- 2つ目 -->
+          <p class="skill-num">02</p><!-- 番号 -->
+          <h3 class="skill-title">スマホ対応</h3><!-- 作業の名前 -->
+          <p class="skill-text">PC とスマホの両方で見やすいように、画面の幅に合わせて並び方や文字の大きさを変えます。</p><!-- 説明 -->
+        </li><!-- 2つ目はここで終わり -->
+        <li class="skill-card"><!-- 3つ目 -->
+          <p class="skill-num">03</p><!-- 番号 -->
+          <h3 class="skill-title">動きの実装</h3><!-- 作業の名前 -->
+          <p class="skill-text">JavaScript で、スマホのメニューの開け閉め、よくある質問の開け閉め、スクロールでふわっと表示する動きなどを付けます。</p><!-- 説明 -->
+        </li><!-- 3つ目はここで終わり -->
+        <li class="skill-card"><!-- 4つ目 -->
+          <p class="skill-num">04</p><!-- 番号 -->
+          <h3 class="skill-title">今ある LP の修正</h3><!-- 作業の名前 -->
+          <p class="skill-text">文章や画像の差し替え、スマホで表示がくずれている所の直しなど、今あるページの手直しをします。</p><!-- 説明 -->
+        </li><!-- 4つ目はここで終わり -->
+      </ul><!-- リストはここで終わり -->
+      <div class="skill-cannot"><!-- できないことの枠 -->
+        <h3 class="skill-cannot-title">お受けしていないこと</h3><!-- 枠の見出し -->
+        <ul class="skill-cannot-list"><!-- できないことのリスト -->
+          <li>デザインの作成（デザインはご用意ください）</li><!-- 1つ目 -->
+          <li>ロゴ・イラスト・写真の制作</li><!-- 2つ目 -->
+          <li>ページにのせる文章の作成</li><!-- 3つ目 -->
+        </ul><!-- リストはここで終わり -->
+      </div><!-- できないことの枠はここで終わり -->
+    </div><!-- 中身の箱はここで終わり -->
+  </section><!-- できることはここで終わり -->
+
+  <!-- ===== 4. 作品（WORKS） ===== -->
+  <section id="works" class="section"><!-- id="works" はこの場所の名前。メニューの「作品」を押すとここへ移動する -->
+    <div class="inner"><!-- 中身をまとめる箱 -->
+      <p class="section-en">WORKS</p><!-- 見出しの上の小さな英語 -->
+      <h2 class="section-title">作品</h2><!-- セクションの見出し -->
+      <ul class="works-list"><!-- 作品を入れるリスト -->
+
+        <li class="works-item fadein"><!-- 1つ目の作品。【動き：ふわっと表示】作品ごとにふわっと出す -->
+          <div class="works-image"><!-- 左がわ：画像の場所 -->
+            <img src="images/works-sample-lp.png" alt="朝パン便のトップ画面"><!-- 画像。alt は画像が出ないときや読み上げのときの説明 -->
+          </div><!-- 画像の場所はここで終わり -->
+          <div class="works-body"><!-- 右がわ：説明のまとまり -->
+            <p class="works-tag">サンプル作品（LP）</p><!-- 作品の種類 -->
+            <h3 class="works-title">パン屋の定期便の LP（朝パン便）</h3><!-- 作品のタイトル -->
+            <dl class="works-info"><!-- dl は「項目名」と「中身」をセットで並べるリスト -->
+              <dt>リポジトリ</dt><!-- 項目名 -->
+              <dd><a href="https://github.com/garrcppmad-boop/sample-lp" class="works-link" target="_blank" rel="noopener">github.com/garrcppmad-boop/sample-lp</a></dd><!-- GitHub のリポジトリへのリンク -->
+              <dt>作った範囲</dt><!-- dt は項目名 -->
+              <dd>コーディング全部（PC・スマホの両方）</dd><!-- dd は中身 -->
+              <dt>使った技術</dt><!-- 項目名 -->
+              <dd>HTML / CSS / JavaScript</dd><!-- 中身 -->
+              <dt>工夫した点</dt><!-- 項目名 -->
+              <dd>PC とスマホで並び方を変え、どちらでも読みやすくしました。ヘッダーの固定、スマホのメニュー、よくある質問の開け閉め、スクロールでふわっと表示する動きを付けています。</dd><!-- 中身 -->
+            </dl><!-- dl はここで終わり -->
+            <a href="https://garrcppmad-boop.github.io/sample-lp/" class="btn" target="_blank" rel="noopener">サイトを見る</a><!-- GitHub Pages で公開しているURLへのリンク -->
+          </div><!-- 説明のまとまりはここで終わり -->
+        </li><!-- 1つ目の作品はここで終わり -->
+
+        <li class="works-item fadein"><!-- 2つ目の作品 -->
+          <div class="works-image"><!-- 左がわ：画像の場所 -->
+            <img src="images/works-taskcheck.png" alt="taskcheck の業務一覧の画面"><!-- 画像。alt は画像が出ないときや読み上げのときの説明 -->
+          </div><!-- 画像の場所はここで終わり -->
+          <div class="works-body"><!-- 右がわ：説明のまとまり -->
+            <p class="works-tag">サンプル作品（Web アプリ・総合プロジェクト）</p><!-- 作品の種類 -->
+            <h3 class="works-title">チームの業務を共有・管理する Web アプリ（taskcheck）</h3><!-- 作品のタイトル -->
+            <dl class="works-info"><!-- 項目名と中身のリスト -->
+              <dt>リポジトリ</dt><!-- 項目名 -->
+              <dd><a href="https://github.com/garrcppmad-boop/task-checklist" class="works-link" target="_blank" rel="noopener">github.com/garrcppmad-boop/task-checklist</a></dd><!-- GitHub のリポジトリへのリンク -->
+              <dt>作った範囲</dt><!-- 項目名 -->
+              <dd><!-- 中身 -->
+                <ul class="works-points"><!-- 「・」付きのリスト -->
+                  <li>企画・要件定義・設計から、実装・公開まで一人で担当</li><!-- 1つ目 -->
+                </ul><!-- リストはここで終わり -->
+              </dd><!-- 中身はここで終わり -->
+              <dt>使った技術</dt><!-- 項目名 -->
+              <dd><!-- 中身 -->
+                <ul class="works-points"><!-- 「・」付きのリスト -->
+                  <li>PHP（Laravel）、MySQL・PostgreSQL</li><!-- サーバーがわの技術 -->
+                  <li>JavaScript（Alpine.js）、Tailwind CSS</li><!-- 画面がわの技術 -->
+                  <li>Docker で開発環境を作り、Render で公開</li><!-- 公開の技術 -->
+                </ul><!-- リストはここで終わり -->
+              </dd><!-- 中身はここで終わり -->
+              <dt>工夫した点</dt><!-- 項目名 -->
+              <dd><!-- 中身 -->
+                <ul class="works-points"><!-- 「・」付きのリスト -->
+                  <li>業務の編集・削除は投稿した本人だけにし、ほかのチームの業務は見えないようにして、まちがって書きかえられないようにしました</li><!-- 1つ目 -->
+                  <li>期限切れは赤、3日以内はオレンジと色を分けて、一覧を見ただけで遅れそうな業務に気づけるようにしました</li><!-- 2つ目 -->
+                </ul><!-- リストはここで終わり -->
+              </dd><!-- 中身はここで終わり -->
+            </dl><!-- dl はここで終わり -->
+            <a href="https://task-checklist-1-hkc2.onrender.com" class="btn" target="_blank" rel="noopener">アプリを見る</a><!-- 公開しているURLへのリンク。target="_blank" は新しいタブで開く。rel="noopener" は安全のために付ける -->
+            <p class="works-note">※無料のサーバーのため、最初の表示に1分ほどかかることがあります。</p><!-- 補足 -->
+          </div><!-- 説明のまとまりはここで終わり -->
+        </li><!-- 2つ目の作品はここで終わり -->
+
+      </ul><!-- リストはここで終わり -->
+    </div><!-- 中身の箱はここで終わり -->
+  </section><!-- 作品はここで終わり -->
+
+  <!-- ===== 5. 連絡先（CONTACT） ===== -->
+  <section id="contact" class="section section-sub"><!-- id="contact" はこの場所の名前。メニューの「連絡先」を押すとここへ移動する -->
+    <div class="inner fadein"><!-- 中身をまとめる箱。【動き：ふわっと表示】 -->
+      <p class="section-en">CONTACT</p><!-- 見出しの上の小さな英語 -->
+      <h2 class="section-title">連絡先</h2><!-- セクションの見出し -->
+      <p class="contact-text">お仕事のご相談は、下のサービスのプロフィールからご連絡ください。<br>「このデザインでいくらくらい？」といったご相談だけでも大丈夫です。</p><!-- 説明文 -->
+      <ul class="contact-list"><!-- 連絡先のボタンを入れるリスト -->
+        <li><span class="btn btn-disabled">ココナラ（準備中）</span></li><!-- 【書きかえる】M2 でプロフィールを作ったら <a href="URL" class="btn" target="_blank" rel="noopener">ココナラで相談する</a> に差し替える -->
+        <li><span class="btn btn-disabled">ランサーズ（準備中）</span></li><!-- 【書きかえる】M2 でプロフィールを作ったら <a href="URL" class="btn" target="_blank" rel="noopener">ランサーズで相談する</a> に差し替える -->
+      </ul><!-- リストはここで終わり -->
+      <!-- 【書きかえる】メールアドレスを載せる場合は、下の1行の、前と後ろにあるコメントの印を消して、アドレスを書く -->
+      <!-- <p class="contact-mail">メール：<a href="mailto:アドレス">アドレス</a></p> -->
+    </div><!-- 中身の箱はここで終わり -->
+  </section><!-- 連絡先はここで終わり -->
+
+  <!-- ===== 6. フッター ===== -->
+  <footer class="footer"><!-- ページの一番下の部分（フッター） -->
+    <p class="footer-name">鈴木海帆</p><!-- 名前 -->
+    <p class="footer-copy"><small>&copy; 2026 鈴木海帆</small></p><!-- 著作権の表示。&copy; は「©」のマーク。<small> は「注意書きなどの小さな文字」という意味 -->
+  </footer><!-- フッターはここで終わり -->
+
+  <script src="js/main.js"></script><!-- 動きを付けるJavaScriptを読み込む。HTMLを全部読んだあとに動かしたいので、body の一番最後に書く -->
+</body><!-- 画面に表示される中身はここで終わり -->
+</html><!-- ページ全体はここで終わり -->
